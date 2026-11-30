@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko">
+  <body>
+    <h1>펭귄 게임</h1>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module">
+      const socket = io();
+      socket.on('connect', () => console.log('연결됨', socket.id));
+    </script>
+  </body>
+</html>
