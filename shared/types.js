@@ -60,6 +60,9 @@
  *   직진 모의 물리도 이 입출력을 따른다.
  *
  * 물리와 화면 규약 (A/C)
+ * - 이번 주 MVP는 모든 라운드에 같은 얼음판 반지름을 사용한다. B는 A의 탈락
+ *   판정에 사용하는 고정 반지름을 매 라운드 RoundStart.iceRadius로 보내고,
+ *   C는 받은 반지름으로 얼음판을 그린다. 라운드별 축소는 후속 작업에서 정한다.
  * - 얼음판 반지름과 펭귄 충돌 반지름을 같은 좌표 단위로 정한다. C는 (0, 0)을
  *   화면에 그린 얼음판의 중앙에 놓고, 위치와 반지름에 같은 픽셀 배율을 적용한다.
  * - 드래그한 방향으로 발사한다. C는 같은 방향으로 조준 화살표를 표시하고
@@ -117,6 +120,7 @@
  * @typedef {Object} RoundStart
  * @property {number} roundId - 시작하는 라운드 번호
  * @property {number} aimEndsAt - 조준 마감 시각. 유닉스 시간(ms).
+ * @property {number} iceRadius - 얼음판 반지름. 펭귄 좌표와 같은 단위를 쓰며 MVP에서는 매 라운드 동일하다.
  * @property {PenguinState[]} penguins - 조준 시작 시점의 펭귄 상태 목록
  */
 
