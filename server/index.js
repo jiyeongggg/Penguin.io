@@ -10,6 +10,10 @@ const io = new Server(server);
 app.use(express.static('client'));
 app.use('/shared', express.static('shared'));
 
+if (process.argv.includes('--mocks')) {
+  app.use('/mocks', express.static('mocks'));
+}
+
 io.on('connection', (socket) => console.log('접속:', socket.id));
 registerLobby(io);
 
