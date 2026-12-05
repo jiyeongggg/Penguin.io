@@ -1,0 +1,206 @@
+{
+  "roundId": 1,
+  "frameMs": 50,
+  "frames": [
+    [
+      { "playerId": "p1", "x": -6, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 6, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -5.1, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 5.75, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -4.26, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 5.53, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -3.48, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 5.32, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -2.76, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 5.14, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -2.09, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.98, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -1.46, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.83, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -0.88, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.7, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": -0.34, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.58, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.17, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.47, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.21, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2.44, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.37, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.26, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 2.87, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.28, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.3, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 3.28, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.21, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.33, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 3.68, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.14, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.37, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 4.07, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.07, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.4, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 4.45, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 4.01, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.43, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 4.81, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.96, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.46, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 5.17, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.92, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.49, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 5.51, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.88, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.51, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 5.85, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.84, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.53, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 6.17, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.8, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.56, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 6.49, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.77, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.57, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 6.79, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.75, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.59, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 7.09, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.72, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.61, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 7.37, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.7, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.63, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 7.65, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.68, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.64, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 7.92, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.66, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.65, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 8.19, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.65, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.67, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 8.44, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.63, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.68, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 8.69, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.62, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.69, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 8.92, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.61, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.7, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 9.16, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.6, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.71, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 9.38, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.59, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.72, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 9.6, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.58, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.73, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 9.81, "y": 0, "alive": true },
+      { "playerId": "p3", "x": 0, "y": 3.57, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.73, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 10.02, "y": 0, "alive": false },
+      { "playerId": "p3", "x": 0, "y": 3.56, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.74, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 10.22, "y": 0, "alive": false },
+      { "playerId": "p3", "x": 0, "y": 3.56, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.75, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 10.41, "y": 0, "alive": false },
+      { "playerId": "p3", "x": 0, "y": 3.55, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.75, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 10.6, "y": 0, "alive": false },
+      { "playerId": "p3", "x": 0, "y": 3.55, "alive": true }
+    ],
+    [
+      { "playerId": "p1", "x": 0.76, "y": 0, "alive": true },
+      { "playerId": "p2", "x": 10.78, "y": 0, "alive": false },
+      { "playerId": "p3", "x": 0, "y": 3.54, "alive": true }
+    ]
+  ]
+}

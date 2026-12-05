@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>게임 화면(C) 개발용 페이지</title>
+    <style>
+      body {
+        margin: 0;
+        background: #06182b;
+        color: #fff;
+        font-family: sans-serif;
+        text-align: center;
+      }
+      canvas {
+        display: block;
+        margin: 12px auto;
+        touch-action: none;
+      }
+      button {
+        margin: 8px 4px;
+        padding: 8px 14px;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- C 혼자 확인하는 페이지. 가짜 연결 함수(mock)로 동작한다. 주소: /game/dev.html -->
+    <div>
+      <button id="replay">가짜 프레임 파일 재생</button>
+      <button id="start">모의 라운드 시작</button>
+    </div>
+    <canvas id="game" width="800" height="600"></canvas>
+    <script type="module" src="../main.js"></script>
+  </body>
+</html>
