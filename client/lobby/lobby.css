@@ -1,0 +1,93 @@
+.lobby {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  margin: clamp(1rem, 8vh, 4rem) auto;
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid #d9e4ef;
+  border-radius: 1rem;
+  background: #f5f9fd;
+  color: #172c46;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+
+.lobby [hidden] {
+  display: none;
+}
+
+.lobby h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.625rem;
+}
+
+.lobby h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.lobby-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.lobby-form label {
+  flex: 1 1 12rem;
+  font-weight: 600;
+}
+
+.lobby-form input,
+.lobby-form button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #7791ad;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.lobby-form input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.lobby-form button {
+  border-color: #174b85;
+  background: #174b85;
+  color: white;
+  font-weight: 600;
+}
+
+.lobby-status {
+  min-height: 1.5em;
+  margin: 0.5rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.lobby-empty,
+.lobby-players {
+  margin: 0;
+}
+
+.lobby-players {
+  padding: 0;
+  list-style: none;
+}
+
+.lobby-players li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid #d9e4ef;
+  overflow-wrap: anywhere;
+}
+
+.lobby-player-color {
+  flex: 0 0 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
