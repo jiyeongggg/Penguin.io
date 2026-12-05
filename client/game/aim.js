@@ -26,9 +26,10 @@ export function computeAim(dx, dy) {
  * @param {() => boolean} opts.canAim - 지금 조준 가능한지 (조준 단계이고 내 펭귄이 살아 있는지)
  * @param {(aim: {angleDeg:number, power:number}) => void} opts.onChange - 드래그 중 값이 바뀔 때
  * @param {(aim: {angleDeg:number, power:number}) => void} opts.onRelease - 손을 뗐을 때 (확정)
+ * @param {AbortSignal} [opts.signal] - 화면을 닫을 때 입력 리스너를 해제한다.
  * @returns {{ getDrag: () => ({dx:number, dy:number} | null), cancel: () => void }}
  */
-export function attachAim(canvas, { canAim, onChange, onRelease }) {
+export function attachAim(canvas, { canAim, onChange, onRelease, signal }) {
   let start = null;
   let drag = null;
 
@@ -37,21 +38,21 @@ export function attachAim(canvas, { canAim, onChange, onRelease }) {
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
 
-  canvas.addEventListener('pointerdown', (e) => {
+  const onPointerDown = (e) => {
     if (!canAim()) return;
     start = pos(e);
     drag = { dx: 0, dy: 0 };
     canvas.setPointerCapture(e.pointerId);
-  });
+  };
 
-  canvas.addEventListener('pointermove', (e) => {
+  const onPointerMove = (e) => {
     if (!start) return;
     const p = pos(e);
     drag = { dx: p.x - start.x, dy: p.y - start.y };
     onChange(computeAim(drag.dx, drag.dy));
-  });
+  };
 
-  const end = (e) => {
+  const onPointerUp = (e) => {
     if (!start) return;
     const p = pos(e);
     const aim = computeAim(p.x - start.x, p.y - start.y);
@@ -59,17 +60,18 @@ export function attachAim(canvas, { canAim, onChange, onRelease }) {
     drag = null;
     if (canAim()) onRelease(aim);
   };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', () => {
+  const cancel = () => {
     start = null;
     drag = null;
-  });
+  };
+
+  canvas.addEventListener('pointerdown', onPointerDown, { signal });
+  canvas.addEventListener('pointermove', onPointerMove, { signal });
+  canvas.addEventListener('pointerup', onPointerUp, { signal });
+  canvas.addEventListener('pointercancel', cancel, { signal });
 
   return {
     getDrag: () => drag,
-    cancel: () => {
-      start = null;
-      drag = null;
-    },
+    cancel,
   };
 }

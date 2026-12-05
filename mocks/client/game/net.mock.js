@@ -1,6 +1,6 @@
 // B의 client/net/ 연결 함수를 흉내 내는 가짜(mock).
 // 함수 이름과 입출력은 shared/types.js의 "브라우저 연결 함수 (B/C)" 규약을 따른다.
-// B의 진짜 함수가 준비되면 client/main.js의 import 한 줄만 바꾸면 된다.
+// 개발 페이지(dev.html)에서 단독으로 게임 화면을 확인할 때 사용한다.
 
 const listeners = { lobby: [], roundStart: [], frames: [], result: [] };
 const emit = (type, data) => listeners[type].forEach((cb) => cb(data));

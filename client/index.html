@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Penguin.io</title>
+  </head>
   <body>
-    <h1>펭귄 게임</h1>
+    <main data-lobby></main>
     <script src="/socket.io/socket.io.js"></script>
-    <script type="module">
-      const socket = io();
-      socket.on('connect', () => console.log('연결됨', socket.id));
-    </script>
+    <script type="module" src="/lobby/start.js"></script>
   </body>
 </html>
