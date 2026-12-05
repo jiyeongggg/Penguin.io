@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko" data-page="game">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Penguin.io 게임</title>
+    <style>
+      body {
+        margin: 1rem;
+        background: #06182b;
+        color: #fff;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+      a {
+        color: #c4e8ff;
+      }
+      #game {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 1rem auto;
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/">로비로 돌아가기</a>
+      <p id="game-status" role="status">경기에 연결 중이에요.</p>
+      <canvas
+        id="game"
+        width="800"
+        height="600"
+        aria-label="펭귄 게임 화면"
+      ></canvas>
+    </main>
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

@@ -22,7 +22,13 @@ import {
  */
 export function createGameScreen(canvas, net, { myId, players }) {
   const ctx = canvas.getContext('2d');
-  const playerMap = new Map(players.map((p) => [p.playerId, p]));
+  let playerMap;
+  function setPlayers(nextPlayers) {
+    playerMap = new Map(nextPlayers.map((player) => [player.playerId, player]));
+  }
+  setPlayers(players);
+
+  const input = new AbortController();
   const replay = createReplay();
 
   const state = {
@@ -42,6 +48,7 @@ export function createGameScreen(canvas, net, { myId, players }) {
     state.phase === 'aiming' && Date.now() < state.aimEndsAt && !!me()?.alive;
 
   attachAim(canvas, {
+    signal: input.signal,
     canAim,
     onChange: (aim) => {
       state.aim = aim;
@@ -54,12 +61,16 @@ export function createGameScreen(canvas, net, { myId, players }) {
         power: aim.power,
       };
       console.log('[C] 조준 제출', submission);
-      const res = await net.sendAim(submission);
-      if (!res?.ok) console.warn('[C] 조준 거절', res?.message);
+      try {
+        const res = await net.sendAim(submission);
+        if (!res?.ok) console.warn('[C] 조준 거절', res?.message);
+      } catch (error) {
+        console.warn('[C] 조준 응답 없음', error.message);
+      }
     },
   });
 
-  net.onRoundStart((rs) => {
+  const stopRoundStart = net.onRoundStart((rs) => {
     state.phase = 'aiming';
     state.roundId = rs.roundId;
     state.aimEndsAt = rs.aimEndsAt;
@@ -71,7 +82,7 @@ export function createGameScreen(canvas, net, { myId, players }) {
     state.fallen.clear();
   });
 
-  net.onFrames((rf) => {
+  const stopFrames = net.onFrames((rf) => {
     // 현재 라운드의 프레임만 재생 (대기 중이면 처음 받은 프레임도 재생)
     if (state.roundId != null && rf.roundId !== state.roundId) return;
     state.roundId = rf.roundId;
@@ -84,7 +95,7 @@ export function createGameScreen(canvas, net, { myId, players }) {
     });
   });
 
-  net.onRoundResult((rr) => {
+  const stopRoundResult = net.onRoundResult((rr) => {
     if (rr.roundId !== state.roundId) return;
     // 결과가 먼저 오면 마지막 프레임까지 재생한 뒤 표시
     if (replay.playing) state.pendingResult = rr;
@@ -127,7 +138,9 @@ export function createGameScreen(canvas, net, { myId, players }) {
       state.fallen,
       nowPerf,
     );
-    drawPlayerList(ctx, state.penguins, playerMap, myId);
+    const participants =
+      state.phase === 'waiting' ? playerMap.values() : state.penguins;
+    drawPlayerList(ctx, participants, playerMap, myId);
 
     if (state.phase === 'aiming') {
       const remaining = Math.max(0, state.aimEndsAt - Date.now());
@@ -143,9 +156,19 @@ export function createGameScreen(canvas, net, { myId, players }) {
       drawTopBar(ctx, state.roundId, null, label);
     }
     drawBanner(ctx, state.banner);
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  let frameId = requestAnimationFrame(frame);
 
-  return { state };
+  return {
+    state,
+    setPlayers,
+    destroy() {
+      cancelAnimationFrame(frameId);
+      input.abort();
+      stopRoundStart?.();
+      stopFrames?.();
+      stopRoundResult?.();
+    },
+  };
 }

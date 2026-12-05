@@ -24,12 +24,27 @@
     </style>
   </head>
   <body>
-    <!-- C 혼자 확인하는 페이지. 가짜 연결 함수(mock)로 동작한다. 주소: /game/dev.html -->
     <div>
       <button id="replay">가짜 프레임 파일 재생</button>
       <button id="start">모의 라운드 시작</button>
     </div>
     <canvas id="game" width="800" height="600"></canvas>
-    <script type="module" src="../main.js"></script>
+    <script type="module">
+      import * as net from './net.mock.js';
+      import { createGameScreen } from '/game/screen.js';
+
+      const canvas = document.getElementById('game');
+      const { player } = await net.joinLobby(net.mockMe.nickname);
+      const screen = createGameScreen(canvas, net, {
+        myId: player.playerId,
+        players: net.mockPlayers,
+      });
+
+      document.getElementById('replay').addEventListener('click', () => {
+        screen.state.roundId = null;
+        net.replayFile();
+      });
+      document.getElementById('start').addEventListener('click', net.startGame);
+    </script>
   </body>
 </html>

@@ -11,7 +11,10 @@ app.use(express.static('client'));
 app.use('/shared', express.static('shared'));
 
 if (process.argv.includes('--mocks')) {
-  app.use('/mocks', express.static('mocks'));
+  app.use('/mocks', express.static('mocks/client'));
+  app.get('/game/dev.html', (_request, response) => {
+    response.redirect('/mocks/game/dev.html');
+  });
 }
 
 io.on('connection', (socket) => console.log('접속:', socket.id));
