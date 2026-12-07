@@ -214,27 +214,26 @@ export function drawTopBar(ctx, roundId, remainingMs, label) {
 }
 
 /** 좌측 플레이어 상태 목록 */
-export function drawPlayerList(ctx, penguins, players, myId) {
+export function drawPlayerList(ctx, participants, players, myId) {
   ctx.save();
   ctx.font = '15px sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  penguins.forEach((p, i) => {
+  let y = 24;
+  for (const p of participants) {
     const info = players.get(p.playerId);
-    const y = 24 + i * 26;
     ctx.fillStyle = info?.color ?? '#333';
-    ctx.globalAlpha = p.alive ? 1 : 0.4;
+    ctx.globalAlpha = p.alive === false ? 0.4 : 1;
     ctx.beginPath();
     ctx.arc(22, y, 8, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#fff';
-    const me = p.playerId === myId ? ' (나)' : '';
-    ctx.fillText(
-      `${info?.nickname ?? p.playerId}${me} ${p.alive ? '생존' : '탈락'}`,
-      38,
-      y,
-    );
-  });
+    let label = info?.nickname ?? p.playerId;
+    if (p.playerId === myId) label += ' (나)';
+    if (p.alive != null) label += p.alive ? ' 생존' : ' 탈락';
+    ctx.fillText(label, 38, y);
+    y += 26;
+  }
   ctx.restore();
 }
 

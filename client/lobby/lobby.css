@@ -39,7 +39,8 @@
 }
 
 .lobby-form input,
-.lobby-form button {
+.lobby-form button,
+.lobby-start {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid #7791ad;
@@ -54,11 +55,16 @@
   margin-top: 0.25rem;
 }
 
-.lobby-form button {
+.lobby-form button,
+.lobby-start {
   border-color: #174b85;
   background: #174b85;
   color: white;
   font-weight: 600;
+}
+
+.lobby-start:disabled {
+  opacity: 0.55;
 }
 
 .lobby-status {
