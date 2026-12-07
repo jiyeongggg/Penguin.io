@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch server/index.js --mocks",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test \"server/**/*.test.js\"",
+    "physics:demo": "node server/game/demo.js"
   },
   "repository": {
     "type": "git",
