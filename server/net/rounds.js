@@ -1,9 +1,6 @@
-import {
-  createGame,
-  endRound,
-  ICE_RADIUS,
-  simulate,
-} from '../../mocks/server/mock-physics.js';
+import { createGame, endRound, simulate } from '../game/index.js';
+import { ICE_RADIUS } from '../../shared/config.js';
+
 
 const AIM_MS = 10_000;
 const RESULT_MS = 2000;
